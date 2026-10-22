@@ -1,9 +1,10 @@
 /*
- * ASSIGNMENT NO. :6
- * Name:Karishma Galande
- * Roll no. :3317
- * Title :Implement TicTacToe using MinMax Algorithm.
- * ===========================================================================================================
+ * Tic Tac Toe against the computer on the console. The user plays X and the
+ * computer plays 0. The computer's move rules, in order:
+ *   1. complete its own line if it has two in a row (win)
+ *   2. block the user's line if the user has two in a row
+ *   3. otherwise take the free square that lies on the most winning lines
+ * Rows and columns are numbered 0 to 2.
  */
 
 import java.util.ArrayList;
@@ -79,25 +80,25 @@ class Board
     {
        
         //winningPos();
-        System.out.println("Enter the row: ");
-        int i = ob.nextInt();
-        System.out.println("Enter the column: ");
-        int j = ob.nextInt();
-       
-        int pos = 3*i+j;
-       
-        if(board[pos]=='-')
-        {
-            board[pos]='X';
-            posX.add(pos);
-        }
-        else
+        int pos;
+        while(true)
         {
             System.out.println("Enter the row: ");
-            i = ob.nextInt();
+            int i = ob.nextInt();
             System.out.println("Enter the column: ");
-            j = ob.nextInt();
+            int j = ob.nextInt();
+            if(i<0 || i>2 || j<0 || j>2)
+            {
+                System.out.println("Row and column must be 0, 1 or 2. Try again.");
+                continue;
+            }
+            pos = 3*i+j;
+            if(board[pos]=='-')
+                break;
+            System.out.println("That square is taken. Try again.");
         }
+        board[pos]='X';
+        posX.add(pos);
         System.out.println();
        
         boolean Xwin = checkXwin();
@@ -120,10 +121,8 @@ class Board
         boolean c8 = posX.containsAll(a8);
        
         //if any of the boolean is true, it means that X has won
-        if(c1 == true || c2 == true || c3 == true ||c4 == true || c5 == true ||c6 == true || c7 == true ||c8 == true || c8 == true  )
+        if(c1 == true || c2 == true || c3 == true ||c4 == true || c5 == true ||c6 == true || c7 == true ||c8 == true)
         {
-           
-            System.out.println("User Won");
             return true;
         }
         return false;
@@ -312,7 +311,6 @@ class Board
         {
            
                 board[m[1]] = '0';
-                display();
                 pos0.add(m[1]);
                 return true;
            
@@ -334,11 +332,9 @@ class Board
        
        
        
-        //if any of the boolean is false, it means that X has won
-        if(c1 == true || c2 == true || c3 == true ||c4 == true || c5 == true ||c6 == true || c7 == true ||c8 == true || c8 == true  )
+        //if any of the booleans is true, the computer (0) has won
+        if(c1 == true || c2 == true || c3 == true ||c4 == true || c5 == true ||c6 == true || c7 == true ||c8 == true)
         {
-           
-            System.out.println("Computer Won");
             return true;
         }
         return false;
@@ -382,8 +378,6 @@ class Board
 public class TTc {
 
 	public static void main(String[] args) {
-		// TODO Auto-generated method stub
-
 		 Board b = new Board();
 	        b.winningPos();
 	       
@@ -398,6 +392,7 @@ public class TTc {
 	            X = b.acceptUser();
 	            if(X==true)
 	            {
+	                b.display();
 	                System.out.println("User Won");
 	                break;
 	            }
@@ -407,7 +402,7 @@ public class TTc {
 	            draw = b.checkDraw();
 	            if(draw==true)
 	            {
-	                System.out.println("Its a DRAW");
+	                System.out.println("It's a draw");
 	                break;
 	            }
 	               
@@ -415,6 +410,7 @@ public class TTc {
 	            O = b.playComp();
 	            if(O == true)
 	            {
+	                b.display();
 	                System.out.println("Computer Won");
 	                break;
 	            }
@@ -427,109 +423,3 @@ public class TTc {
 	}
 
 }
-
-
-/*
- 
- 
-User:
-
-Enter the row: 
-0
-Enter the column: 
-1
-
-
-
--	X	-	
--	-	-	
--	-	-	
-
-Computer:
-
-
-
-
--	X	-	
--	0	-	
--	-	-	
-
-User:
-
-Enter the row: 
-2
-Enter the column: 
-2
-
-
-
--	X	-	
--	0	-	
--	-	X	
-
-Computer:
-
-
-
-
-0	X	-	
--	0	-	
--	-	X	
-
-User:
-
-Enter the row: 
-1
-Enter the column: 
-2
-
-
-
-0	X	-	
--	0	X	
--	-	X	
-
-Computer:
-
-
-
-0	X	0	
--	0	X	
--	-	X	
-
-User:
-
-Enter the row: 
-2
-Enter the column: 
-0
-
-
-
-0	X	0	
--	0	X	
-X	-	X	
-
-Computer:
-
-
-
-0	X	0	
--	0	X	
-X	0	X	
-
-User:
-
-Enter the row: 
-1
-Enter the column: 
-0
-
-
-
-0	X	0	
-X	0	X	
-X	0	X	
-Its a DRAW
- 
- */
